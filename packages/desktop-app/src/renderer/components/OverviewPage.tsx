@@ -5,7 +5,6 @@ import type { Alert, SessionSummary } from '../types';
 import { canSteer } from '../lib/steerability';
 import { repoName, sessionTitle, statusLabel } from '../lib/sessionFormat';
 import { getToolPresentation } from '../lib/toolPresentation';
-import { useProGate } from '../hooks/useProGate';
 import { OverviewControls, type OverviewFilter, type OverviewGroup, type OverviewLayout, type OverviewSort } from './overview/OverviewControls';
 import { OverviewHeader } from './overview/OverviewHeader';
 import { SessionList, type SessionGroupData } from './overview/SessionList';
@@ -32,7 +31,6 @@ function makeSyntheticAlert(session: SessionSummary): Alert {
 
 export function OverviewPage() {
   const { state, dispatch } = useApp();
-  const { canUse, showUpgrade } = useProGate();
   const [filter, setFilter] = useState<OverviewFilter>('all');
   const [groupBy, setGroupBy] = useState<OverviewGroup>('tool');
   const [sortBy, setSortBy] = useState<OverviewSort>('recent');
@@ -158,15 +156,11 @@ export function OverviewPage() {
   }, [dispatch]);
 
   const handleInterrupt = useCallback((sessionId: string) => {
-    if (!canUse('intervention')) {
-      showUpgrade('intervention');
-      return;
-    }
     const session = state.sessions.find((s) => s.id === sessionId);
     if (!session) return;
     const latestAlert = state.activeAlerts.find((a) => !a.dismissed && a.session_id === sessionId);
     dispatch({ type: 'SET_PENDING_INTERVENTION', alert: latestAlert || makeSyntheticAlert(session) });
-  }, [canUse, dispatch, showUpgrade, state.activeAlerts, state.sessions]);
+  }, [dispatch, state.activeAlerts, state.sessions]);
 
   const handleStartMonitor = useCallback(async () => {
     await window.singularity.monitor.start();

@@ -20,7 +20,7 @@ export type ResolvedNegativeControl =
 
 /** Resolve one end-to-end negative opportunity.
  *
- * A concrete candidate requires a model call. A licensed, fully scanned range
+ * A concrete candidate requires a model call. A fully scanned range in scope
  * with no candidate is still a real negative pipeline outcome, but it remains
  * explicitly `no-candidate` and never fabricates a judge verdict. Older
  * snapshots without either proof fail closed and are not counted.

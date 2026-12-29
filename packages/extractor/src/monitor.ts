@@ -181,7 +181,7 @@ export class ClaudeCodeMonitor extends BasePoller {
   private knownSessionFiles = new Set<string>();
   private knownSubAgentFiles = new Set<string>();
   private sessionIdleTimers = new Map<string, number>();
-  /** Sessions whose project_path has been upgraded to the real cwd. */
+  /** Sessions whose project_path was corrected to the real cwd. */
   private cwdKnownSessions = new Set<string>();
   /** Source-presence reconciliation runs once per monitor lifetime. */
   private reconciledSources = false;
@@ -307,7 +307,7 @@ export class ClaudeCodeMonitor extends BasePoller {
     for (const event of events) {
       turnIndex++;
 
-      // Upgrade project_path from the dashed transcript-dir name to the real
+      // Correct project_path from the dashed transcript-dir name to the real
       // working directory (JSONL events carry cwd). Runs once per session.
       if (event.cwd && !this.cwdKnownSessions.has(sessionId)) {
         this.cwdKnownSessions.add(sessionId);

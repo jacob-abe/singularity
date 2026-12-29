@@ -25,7 +25,7 @@ let sweepTimer: ReturnType<typeof setInterval> | null = null;
  * One-time repair: historical claude-code sessions stored the dashed
  * transcript directory (~/.claude/projects/-Users-...) as project_path.
  * The real working directory is on every JSONL event ("cwd"); read the head
- * of each session's transcript and upgrade project_path. Idempotent via a
+ * of each session's transcript and correct project_path. Idempotent via a
  * settings flag; individual failures are skipped.
  */
 export function repairProjectPaths(db: SingularityDB): number {

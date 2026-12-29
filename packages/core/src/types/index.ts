@@ -740,25 +740,3 @@ export interface SessionReviewV2 {
   handoffPrompt: string;
   limitations: string[];
 }
-
-// ============================================================================
-// License / Product Tier Types
-// ============================================================================
-
-export type ProductTier = 'free' | 'pro';
-export type LicenseStatus = 'valid' | 'expired' | 'revoked' | 'inactive';
-
-export interface License {
-  key: string;
-  tier: ProductTier;
-  status: LicenseStatus;
-  activatedAt: string;
-  lastValidatedAt: string;
-  machineId: string;
-}
-
-export interface LicenseValidationResult {
-  valid: boolean;
-  tier: ProductTier;
-  reason?: string;
-}

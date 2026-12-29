@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useApp } from '../context/AppContext';
-import type { Settings, LLMStatusData, ModelCatalogEntry, LicenseStatusData, UpdateStatusData } from '../../shared/types';
-import { useProGate } from '../hooks/useProGate';
+import type { Settings, LLMStatusData, ModelCatalogEntry, UpdateStatusData } from '../../shared/types';
 import { ToolConnectionsPanel } from './ToolConnectionsPanel';
 
 function AccessibilityStatus() {
@@ -269,120 +268,6 @@ function LLMSection({
   );
 }
 
-function LicenseSection() {
-  const [status, setStatus] = useState<LicenseStatusData | null>(null);
-  const [keyInput, setKeyInput] = useState('');
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    window.singularity.license.getStatus().then(setStatus);
-  }, []);
-
-  const handleActivate = useCallback(async () => {
-    setError('');
-    setLoading(true);
-    try {
-      const result = await window.singularity.license.activate(keyInput.trim());
-      if (result.success) {
-        setKeyInput('');
-        const s = await window.singularity.license.getStatus();
-        setStatus(s);
-      } else {
-        setError(result.error || 'Invalid license key');
-      }
-    } catch {
-      setError('Activation failed');
-    } finally {
-      setLoading(false);
-    }
-  }, [keyInput]);
-
-  const handleDeactivate = useCallback(async () => {
-    setLoading(true);
-    try {
-      await window.singularity.license.deactivate();
-      const s = await window.singularity.license.getStatus();
-      setStatus(s);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  const isActive = status?.status === 'valid' && status?.tier === 'pro';
-
-  return (
-    <div className="settings-group">
-      <div className="settings-group__title">License</div>
-      <div className="settings-row" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 8 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', justifyContent: 'space-between' }}>
-          <span>Plan</span>
-          <span style={{ color: isActive ? 'var(--accent)' : 'var(--text-secondary)', fontWeight: 600 }}>
-            {isActive ? 'Pro' : 'Free'}
-          </span>
-        </div>
-        {isActive && status?.licenseKey && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', justifyContent: 'space-between' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-muted)' }}>
-              {status.licenseKey}
-            </span>
-            <button
-              className="btn btn-sm btn-secondary"
-              onClick={handleDeactivate}
-              disabled={loading}
-            >
-              Deactivate
-            </button>
-          </div>
-        )}
-        {!isActive && (
-          <>
-            <div style={{ display: 'flex', gap: 8, width: '100%' }}>
-              <input
-                type="text"
-                value={keyInput}
-                onChange={(e) => { setKeyInput(e.target.value); setError(''); }}
-                placeholder="SIN-PRO-XXXXXX-XXXXXX-XXXXXX-XXXXXX"
-                style={{
-                  flex: 1,
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 11,
-                  padding: '6px 10px',
-                  background: 'var(--bg-tertiary)',
-                  border: '1px solid var(--border)',
-                  borderRadius: 'var(--radius-sm)',
-                  color: 'var(--text-primary)',
-                }}
-              />
-              <button
-                className="btn btn-sm btn-primary"
-                onClick={handleActivate}
-                disabled={loading || !keyInput.trim()}
-              >
-                Activate
-              </button>
-            </div>
-            {error && (
-              <div style={{ fontSize: 11, color: 'var(--error)' }}>{error}</div>
-            )}
-            <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
-              {"Don't have a key? "}
-              <a
-                href="https://singularitytool.com/pricing"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: 'var(--accent)', textDecoration: 'underline' }}
-              >
-                Get Pro for $20
-              </a>
-            </div>
-          </>
-        )}
-      </div>
-    </div>
-  );
-}
-
 function UpdatesSection() {
   const [version, setVersion] = useState('...');
   const [updateStatus, setUpdateStatus] = useState<UpdateStatusData | null>(null);
@@ -478,7 +363,6 @@ function UpdatesSection() {
 
 export function SettingsPanel() {
   const { state, dispatch } = useApp();
-  const { canUse, showUpgrade } = useProGate();
   const [settings, setSettings] = useState<Settings | null>(null);
   const [llmStatus, setLlmStatus] = useState<LLMStatusData | null>(state.llmStatus);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -606,19 +490,13 @@ export function SettingsPanel() {
       <LLMSection llmStatus={llmStatus} onRefresh={refreshLlmStatus} dispatch={dispatch} />
 
       {/* Notifications */}
-      <div className="settings-group" style={canUse('notifications') ? undefined : { opacity: 0.5 }}>
-        <div className="settings-group__title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          Notifications
-          {!canUse('notifications') && (
-            <span style={{ fontSize: 10, background: 'var(--accent)', color: '#fff', borderRadius: 4, padding: '1px 6px', fontWeight: 600, cursor: 'pointer' }} onClick={() => showUpgrade('notifications')}>PRO</span>
-          )}
-        </div>
+      <div className="settings-group">
+        <div className="settings-group__title">Notifications</div>
         <label className="settings-row">
           <span>Enabled</span>
           <input
             type="checkbox"
             checked={settings.notificationsEnabled}
-            disabled={!canUse('notifications')}
             onChange={(e) => saveSetting('notificationsEnabled', e.target.checked)}
           />
         </label>
@@ -627,7 +505,6 @@ export function SettingsPanel() {
           <input
             type="checkbox"
             checked={settings.soundEnabled}
-            disabled={!canUse('notifications')}
             onChange={(e) => saveSetting('soundEnabled', e.target.checked)}
           />
         </label>
@@ -636,7 +513,6 @@ export function SettingsPanel() {
           <select
             className="settings-row__input"
             value={settings.notificationSeverityThreshold}
-            disabled={!canUse('notifications')}
             onChange={(e) => saveSetting('notificationSeverityThreshold', e.target.value)}
           >
             <option value="low">Low</option>
@@ -666,13 +542,8 @@ export function SettingsPanel() {
       </div>
 
       {/* Intervention */}
-      <div className="settings-group" style={canUse('intervention') ? undefined : { opacity: 0.5 }}>
-        <div className="settings-group__title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          Intervention (Auto Mode)
-          {!canUse('intervention') && (
-            <span style={{ fontSize: 10, background: 'var(--accent)', color: '#fff', borderRadius: 4, padding: '1px 6px', fontWeight: 600, cursor: 'pointer' }} onClick={() => showUpgrade('intervention')}>PRO</span>
-          )}
-        </div>
+      <div className="settings-group">
+        <div className="settings-group__title">Intervention (Auto Mode)</div>
         <AccessibilityStatus />
         <label className="settings-row">
           <span>Intervention mode</span>
@@ -751,9 +622,6 @@ export function SettingsPanel() {
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11 }}>Cmd+Shift+P</span>
         </div>
       </div>
-
-      {/* License */}
-      <LicenseSection />
 
       {/* Updates */}
       <UpdatesSection />

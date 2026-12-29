@@ -24,7 +24,7 @@ export interface ReplaySamplingAnchor {
 }
 
 /** Proof, embedded in a replay snapshot, that the candidate scanner covered
- * the licensed negative-control range even when it found zero candidates. */
+ * the scoped negative-control range even when it found zero candidates. */
 export interface NegativeControlCoverage {
   span: 'whole-session' | 'anchor-window';
   licensedDetectors: string[];

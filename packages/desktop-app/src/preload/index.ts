@@ -3,7 +3,7 @@
  */
 
 import { contextBridge, ipcRenderer } from 'electron';
-import { IPC_CHANNELS, type InterventionDeliveryEvent, type MonitorEventData, type SessionUpdateEvent, type SupervisorEventData, type SingularityAPI, type CommandDecisionData, type SafetyGateStatus, type UpdateStatusData, type PaymentOrderResult, type PaymentVerifyResult } from '../shared/types';
+import { IPC_CHANNELS, type InterventionDeliveryEvent, type MonitorEventData, type SessionUpdateEvent, type SupervisorEventData, type SingularityAPI, type CommandDecisionData, type SafetyGateStatus, type UpdateStatusData } from '../shared/types';
 
 const api: SingularityAPI = {
   settings: {
@@ -141,16 +141,6 @@ const api: SingularityAPI = {
       ipcRenderer.invoke(IPC_CHANNELS.SUBMIT_RULE_FEEDBACK, evaluationId, feedback),
     getAdjustments: () => ipcRenderer.invoke(IPC_CHANNELS.GET_RULE_ADJUSTMENTS),
     getEvaluations: (sessionId) => ipcRenderer.invoke(IPC_CHANNELS.GET_RULE_EVALUATIONS, sessionId),
-  },
-  license: {
-    activate: (key) => ipcRenderer.invoke(IPC_CHANNELS.ACTIVATE_LICENSE, key),
-    getStatus: () => ipcRenderer.invoke(IPC_CHANNELS.GET_LICENSE_STATUS),
-    deactivate: () => ipcRenderer.invoke(IPC_CHANNELS.DEACTIVATE_LICENSE),
-  },
-  payment: {
-    createOrder: () => ipcRenderer.invoke(IPC_CHANNELS.CREATE_ORDER) as Promise<PaymentOrderResult>,
-    verifyPayment: (orderId, paymentId, signature) =>
-      ipcRenderer.invoke(IPC_CHANNELS.VERIFY_PAYMENT, orderId, paymentId, signature) as Promise<PaymentVerifyResult>,
   },
   codex: {
     search: (query: string, limit?: number) => ipcRenderer.invoke(IPC_CHANNELS.CODEX_SEARCH, query, limit),

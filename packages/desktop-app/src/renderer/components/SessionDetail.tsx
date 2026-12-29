@@ -7,12 +7,10 @@ import { ActivityTab } from './ActivityTab';
 import { AlertsTab } from './AlertsTab';
 import { ReportTab } from './ReportTab';
 import { SafetyTab } from './SafetyTab';
-import { ProGate } from './ProGate';
 import { ToolBadge } from './ToolBadge';
 import { StatusDot, sessionDotState } from './StatusDot';
 import { canSteer } from '../lib/steerability';
 import { relativeTime, runtimeStatusLabel, sessionDisplayTitle } from '../lib/sessionFormat';
-import { useProGate } from '../hooks/useProGate';
 import { LiveSessionTab, type LiveSteerRequest } from './live';
 import { SessionKnowledgeTab } from './SessionKnowledgeTab';
 
@@ -43,7 +41,6 @@ function latestTimestamp(...values: Array<string | undefined>): string | undefin
 
 export function SessionDetail({ sessionId }: SessionDetailProps) {
   const { state, dispatch } = useApp();
-  const { canUse, showUpgrade } = useProGate();
   const [session, setSession] = useState<SessionSummary | null>(null);
   const [activeTab, setActiveTab] = useState<TabId>('live');
 
@@ -116,10 +113,6 @@ export function SessionDetail({ sessionId }: SessionDetailProps) {
   });
 
   const handleSteer = (request?: LiveSteerRequest) => {
-    if (!canUse('intervention')) {
-      showUpgrade('intervention');
-      return;
-    }
     dispatch({
       type: 'SET_PENDING_INTERVENTION',
       alert: request ? makeSyntheticAlert(request) : latestAlert || makeSyntheticAlert(),
@@ -245,11 +238,9 @@ export function SessionDetail({ sessionId }: SessionDetailProps) {
           </ErrorBoundary>
         )}
         {activeTab === 'safety' && (
-          <ProGate feature="safety-gate">
-            <ErrorBoundary componentName="SafetyTab">
-              <SafetyTab sessionId={sessionId} />
-            </ErrorBoundary>
-          </ProGate>
+          <ErrorBoundary componentName="SafetyTab">
+            <SafetyTab sessionId={sessionId} />
+          </ErrorBoundary>
         )}
       </div>
     </div>

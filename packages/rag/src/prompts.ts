@@ -85,7 +85,7 @@ DO:
 - Describe the TASK or GOAL, not list what was touched
 - Include key technologies: Electron, Docker, Python, pnpm, git, Neo4j, Azure, etc.
 - Make each title unique — never duplicate an existing title
-- Good: "Project Scaffolding & Monorepo Setup", "Electron Build & Python Path Fix", "Neo4j Upgrade PR Merge"
+- Good: "Project Scaffolding & Monorepo Setup", "Electron Build & Python Path Fix", "Neo4j Migration PR Merge"
 
 DON'T:
 - Use generic titles like "Debugging", "Fixing Issues", "Working on Code", "Implementation"

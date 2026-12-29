@@ -2,7 +2,7 @@
 
 Electron desktop app for three jobs: supervise agent sessions, provide a unified
 session hub, and build local project/repository knowledge for coding agents via MCP.
-Semantic supervision runs locally via Qwen3-8B on Ollama.
+All features are free. Semantic supervision runs locally via Qwen3-8B on Ollama.
 
 **Doctrine: deterministic detection → LLM adjudication with quoted evidence → abstention.**
 Cheap deterministic detectors find *candidates* over structured session data (metadata
@@ -157,14 +157,14 @@ Turn (JSONL poll)
   rollouts into canonical lineage at startup, independently of monitoring state.
 - **7 managers**: Monitor, Inference, Notification, Intervention, Caffeine, Shortcuts, Pill
 - **Renderer**: React + `useReducer` (`AppContext.tsx`), Vite build, IPC via `contextBridge`
-- **IPC**: 44 channels, 11 handler files in `src/main/ipc/`
+- **IPC**: Domain-specific handlers in `src/main/ipc/`
 
 ## Packages
 
 | Package | Key File | Purpose |
 |---------|----------|---------|
 | `core` | `src/types/index.ts` | Shared types, logger, event bus |
-| `db` | `src/database.ts` | SQLite persistence (29 tables, WAL mode) |
+| `db` | `src/database.ts` | SQLite persistence (WAL mode) |
 | `extractor` | `src/monitor.ts` | JSONL parser, session poller, cursor persistence |
 | `adapters` | `src/registry.ts` | Multi-tool adapter registry and per-tool wrappers |
 | `llm` | `src/client.ts`, `src/server.ts` | Ollama server management, OpenAI-compatible client |

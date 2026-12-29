@@ -97,21 +97,8 @@ function createWindow(): BrowserWindow {
     mainWindow.loadFile(path.join(__dirname, '../../renderer/index.html'));
   }
 
-  // Allow Razorpay checkout popup to open in a new BrowserWindow
+  // Open external links in the system browser.
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    if (url.includes('razorpay.com') || url.includes('api.razorpay.com')) {
-      return {
-        action: 'allow',
-        overrideBrowserWindowOptions: {
-          width: 500,
-          height: 700,
-          title: 'Razorpay Checkout',
-          backgroundColor: '#09090B',
-          autoHideMenuBar: true,
-        },
-      };
-    }
-    // Open other external links in system browser
     shell.openExternal(url);
     return { action: 'deny' };
   });
@@ -197,15 +184,11 @@ async function initialize(): Promise<void> {
   monitorManager.setSessionOrchestrator(sessionOrchestrator);
   monitorManager.setCaffeineManager(caffeineManager);
 
-  // Create pill window (Pro only)
-  const license = getDbHandle().getLicense();
-  const isPro = license?.tier === 'pro' && license?.status === 'valid';
-  if (isPro) {
-    pillWindow = new PillWindow();
-    pillWindow.create();
-    monitorManager.setPillWindow(pillWindow);
-    inferenceManager.setPillWindow(pillWindow);
-  }
+  // Create pill window
+  pillWindow = new PillWindow();
+  pillWindow.create();
+  monitorManager.setPillWindow(pillWindow);
+  inferenceManager.setPillWindow(pillWindow);
 
   // Create tray
   trayManager = new TrayManager(mainWindow!, monitorManager);

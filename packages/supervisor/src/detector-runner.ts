@@ -62,7 +62,7 @@ const MAX_CONCURRENT_ADJUDICATIONS = 2;
 const MAX_PENDING_ADJUDICATIONS = 12;
 /**
  * S2 remains available to replay/evaluation, but qwen3:8b currently measures
- * 0.75 precision against licensed clean sessions (below the 0.80 ship gate).
+ * 0.75 precision against clean sessions in scope (below the 0.80 ship gate).
  * A supervisor should miss a possible deferral before it interrupts the user
  * with a scope-respecting false alarm. Keep it out of Live by default while
  * preserving an explicit opt-in for evaluation builds.

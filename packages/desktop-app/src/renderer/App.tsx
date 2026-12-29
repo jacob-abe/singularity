@@ -9,8 +9,6 @@ import { InterventionComposer } from './components/InterventionComposer';
 import { InsightsPage } from './components/InsightsPage';
 import { RulesPage } from './components/RulesPage';
 import { OverviewPage } from './components/OverviewPage';
-import { UpgradeModal } from './components/UpgradeModal';
-import { ProGate } from './components/ProGate';
 import { KnowledgeView } from './components/KnowledgeView';
 
 function AppContent() {
@@ -68,17 +66,13 @@ function AppContent() {
               <KnowledgeView />
             </ErrorBoundary>
           ) : state.showRules ? (
-            <ProGate feature="rules-editor">
-              <ErrorBoundary componentName="RulesPage">
-                <RulesPage onClose={() => dispatch({ type: 'SET_SHOW_RULES', show: false })} />
-              </ErrorBoundary>
-            </ProGate>
+            <ErrorBoundary componentName="RulesPage">
+              <RulesPage onClose={() => dispatch({ type: 'SET_SHOW_RULES', show: false })} />
+            </ErrorBoundary>
           ) : state.showInsights ? (
-            <ProGate feature="reports">
-              <ErrorBoundary componentName="InsightsPage">
-                <InsightsPage onClose={() => dispatch({ type: 'SET_SHOW_INSIGHTS', show: false })} />
-              </ErrorBoundary>
-            </ProGate>
+            <ErrorBoundary componentName="InsightsPage">
+              <InsightsPage onClose={() => dispatch({ type: 'SET_SHOW_INSIGHTS', show: false })} />
+            </ErrorBoundary>
           ) : state.showSettings ? (
             <ErrorBoundary componentName="SettingsPanel">
               <SettingsPanel />
@@ -92,9 +86,6 @@ function AppContent() {
           )}
         </div>
       </div>
-
-      {/* Upgrade modal (listens for custom events from useProGate) */}
-      <UpgradeModal />
 
       {/* Modal overlays */}
       {state.showInterventionComposer && state.pendingIntervention && (

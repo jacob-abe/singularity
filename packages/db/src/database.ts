@@ -2260,30 +2260,6 @@ export class SingularityDB {
   }
 
   // ========================================================================
-  // License
-  // ========================================================================
-
-  getLicense(): { key: string; tier: string; status: string; activated_at: string; last_validated_at: string; machine_id: string } | null {
-    const row = this.db.prepare('SELECT * FROM licenses LIMIT 1').get() as {
-      key: string; tier: string; status: string; activated_at: string; last_validated_at: string; machine_id: string;
-    } | undefined;
-    return row || null;
-  }
-
-  saveLicense(license: { key: string; tier: string; status: string; activated_at: string; last_validated_at: string; machine_id: string }): void {
-    // Remove any existing license first (single-license model)
-    this.db.prepare('DELETE FROM licenses').run();
-    this.db.prepare(
-      `INSERT INTO licenses (key, tier, status, activated_at, last_validated_at, machine_id)
-       VALUES (?, ?, ?, ?, ?, ?)`
-    ).run(license.key, license.tier, license.status, license.activated_at, license.last_validated_at, license.machine_id);
-  }
-
-  removeLicense(): void {
-    this.db.prepare('DELETE FROM licenses').run();
-  }
-
-  // ========================================================================
   // Command Decisions (Safety Gate)
   // ========================================================================
 

@@ -457,19 +457,10 @@ export const IPC_CHANNELS = {
   GET_RULE_ADJUSTMENTS: 'get-rule-adjustments',
   GET_RULE_EVALUATIONS: 'get-rule-evaluations',
 
-  // License
-  ACTIVATE_LICENSE: 'activate-license',
-  GET_LICENSE_STATUS: 'get-license-status',
-  DEACTIVATE_LICENSE: 'deactivate-license',
-
   // Safety Gate
   GET_COMMAND_DECISIONS: 'get-command-decisions',
   GET_SAFETY_STATUS: 'get-safety-status',
   TOGGLE_SAFETY_GATE: 'toggle-safety-gate',
-
-  // Payment
-  CREATE_ORDER: 'create-order',
-  VERIFY_PAYMENT: 'verify-payment',
 
   // Updates
   CHECK_FOR_UPDATES: 'check-for-updates',
@@ -610,15 +601,6 @@ export interface SingularityAPI {
     getAdjustments: () => Promise<unknown[]>;
     getEvaluations: (sessionId: string) => Promise<unknown[]>;
   };
-  license: {
-    activate: (key: string) => Promise<LicenseActivationResult>;
-    getStatus: () => Promise<LicenseStatusData>;
-    deactivate: () => Promise<void>;
-  };
-  payment: {
-    createOrder: () => Promise<PaymentOrderResult>;
-    verifyPayment: (orderId: string, paymentId: string, signature: string) => Promise<PaymentVerifyResult>;
-  };
   codex: {
     search: (query: string, limit?: number) => Promise<unknown[]>;
     readPage: (pageId: string) => Promise<unknown>;
@@ -703,31 +685,4 @@ export interface MonitorEventData {
   agentId?: string;
   message?: string;
   data?: unknown;
-}
-
-export interface PaymentOrderResult {
-  orderId: string;
-  amount: number;
-  currency: string;
-  keyId: string;
-  error?: string;
-}
-
-export interface PaymentVerifyResult {
-  success: boolean;
-  licenseKey?: string;
-  error?: string;
-}
-
-export interface LicenseActivationResult {
-  success: boolean;
-  tier: 'free' | 'pro';
-  error?: string;
-}
-
-export interface LicenseStatusData {
-  tier: 'free' | 'pro';
-  licenseKey?: string;
-  activatedAt?: string;
-  status: 'valid' | 'expired' | 'revoked' | 'inactive' | 'none';
 }

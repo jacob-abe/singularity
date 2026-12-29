@@ -5,7 +5,7 @@ brings sessions from tools such as Claude Code, Codex, and OpenCode into one
 view, and uses a local model through Ollama to assess progress and surface
 alerts. It also exposes local project knowledge through MCP.
 
-This project is a shelved concept and is no longer maintained.
+All features are free. This project is a shelved concept and is no longer maintained.
 
 ## Run from source
 
@@ -24,7 +24,6 @@ install, run `pnpm -r build && pnpm test` before building for Electron. If you
 have already built for Electron, run `(cd node_modules/better-sqlite3 && pnpm dlx node-gyp@11 rebuild)`
 to restore the Node.js native module first.
 
-## License
+## Project notices
 
-[MIT](LICENSE). Bundled fonts use the SIL Open Font License 1.1. Their licenses
-are in [the fonts directory](packages/desktop-app/src/renderer/fonts).
+[MIT](LICENSE). See the [bundled font notices](packages/desktop-app/src/renderer/fonts).

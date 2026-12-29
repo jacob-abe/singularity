@@ -15,7 +15,7 @@ extraResources:
   - from: ../knowledge-mcp/dist/singularity-knowledge-mcp.cjs
     to: knowledge-mcp/singularity-knowledge-mcp.cjs
   - from: src/renderer/fonts
-    to: licenses/fonts
+    to: notices/fonts
     filter:
       - "*.OFL.txt"
 

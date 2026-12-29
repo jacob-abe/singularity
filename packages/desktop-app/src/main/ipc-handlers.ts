@@ -21,9 +21,7 @@ import { registerOnboardingHandlers } from './ipc/onboarding-handlers';
 import { registerInterventionHandlers } from './ipc/intervention-handlers';
 import { registerPillHandlers } from './ipc/pill-handlers';
 import { registerSelfEvolutionHandlers } from './ipc/self-evolution-handlers';
-import { registerLicenseHandlers } from './ipc/license-handlers';
 import { registerSafetyHandlers } from './ipc/safety-handlers';
-import { registerPaymentHandlers } from './ipc/payment-handlers';
 import { registerUpdateHandlers } from './ipc/update-handlers';
 import { registerToolsHandlers } from './ipc/tools-handlers';
 import { registerKnowledgeHandlers } from './ipc/knowledge-handlers';
@@ -51,8 +49,6 @@ export function setupIpcHandlers(
   registerInterventionHandlers({ interventionManager, interruptionDispatcher });
   registerPillHandlers({ pillWindow });
   registerSelfEvolutionHandlers();
-  registerLicenseHandlers();
-  registerPaymentHandlers();
   registerSafetyHandlers({ llmClient: safetyLLMClient });
   registerToolsHandlers();
   if (knowledgeService) registerKnowledgeHandlers(knowledgeService);

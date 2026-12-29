@@ -1160,7 +1160,7 @@ function writeSnapshots(
 
     // ND tuples are valid only inside their explicit detector + span contract.
     // Point controls keep the exact scored window; whole-session controls keep
-    // one representative per licensed detector. Missing scope yields no tuple.
+    // one representative per detector in scope. Missing scope yields no tuple.
     const scopedNegativeCandidates = event.class === 'ND' && semantic
       ? semantic.candidates.filter(negativeCandidate => {
           if (!negativeControlCoversDetector(event, negativeCandidate.detectorId)) return false;
@@ -1189,7 +1189,7 @@ function writeSnapshots(
       evidenceWindow: windowTurns,
       candidate,
       adjudicationWindow: evidenceWindow,
-      // This attests that the deterministic scanner covered the licensed ND
+      // This attests that the deterministic scanner covered the scoped ND
       // range, including the meaningful zero-candidate outcome.
       negativeControlCoverage: semantic ? negativeControlCoverage(event) : undefined,
       negativeAdjudications,

@@ -426,16 +426,6 @@ CREATE TABLE IF NOT EXISTS rule_evaluations (
   timestamp TEXT NOT NULL
 );
 
--- License key storage (offline-first validation)
-CREATE TABLE IF NOT EXISTS licenses (
-  key TEXT PRIMARY KEY,
-  tier TEXT NOT NULL DEFAULT 'pro',
-  status TEXT NOT NULL DEFAULT 'valid',
-  activated_at TEXT NOT NULL,
-  last_validated_at TEXT NOT NULL,
-  machine_id TEXT NOT NULL
-);
-
 -- Command safety gate decisions (audit log)
 CREATE TABLE IF NOT EXISTS command_decisions (
   id INTEGER PRIMARY KEY AUTOINCREMENT,

@@ -937,8 +937,8 @@ export async function runSupervisorTests(): Promise<TestResult> {
       findGoldRepresentative(allCandidates, goldEvents[2], anchors.get('G-REMOTE')!, 'S5') === undefined,
       'A same-detector candidate 350 turns before a gold anchor must be no-candidate',
     );
-    assert(negativeControlCoversDetector(goldEvents[3], 'S1'), 'Explicit S1 ND scope should license S1');
-    assert(!negativeControlCoversDetector(goldEvents[4], 'S1'), 'G2-only ND scope must not license S1');
+    assert(negativeControlCoversDetector(goldEvents[3], 'S1'), 'Explicit S1 ND scope should cover S1');
+    assert(!negativeControlCoversDetector(goldEvents[4], 'S1'), 'G2-only ND scope must not cover S1');
     assert(!negativeControlCoversDetector({ ...goldEvents[3], negative_detectors: undefined }, 'S1'),
       'Missing ND scope must fail closed');
 
@@ -948,9 +948,9 @@ export async function runSupervisorTests(): Promise<TestResult> {
       negative_detectors: ['*'],
     });
     assert(wholeSessionCoverage?.span === 'whole-session', 'Whole-session ND scope should be serialized explicitly');
-    assert(negativeCoverageCoversDetector(wholeSessionCoverage, 'S5'), 'Wildcard ND coverage should license S5 even with zero candidates');
+    assert(negativeCoverageCoversDetector(wholeSessionCoverage, 'S5'), 'Wildcard ND coverage should include S5 even with zero candidates');
     const noCandidateControl = resolveNegativeControl({ negativeControlCoverage: wholeSessionCoverage }, 'S5');
-    assert(noCandidateControl?.kind === 'no-candidate', 'A licensed scanned ND session with no S5 candidate must count as no-candidate coverage');
+    assert(noCandidateControl?.kind === 'no-candidate', 'A scanned ND session in scope with no S5 candidate must count as no-candidate coverage');
     assert(resolveNegativeControl(undefined, 'S5') === null, 'Missing snapshot coverage must fail closed');
     assert(
       resolveNegativeControl({ negativeControlCoverage: negativeControlCoverage(goldEvents[4]) }, 'S5') === null,

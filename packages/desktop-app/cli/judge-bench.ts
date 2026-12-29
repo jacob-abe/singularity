@@ -12,7 +12,7 @@
  *   - Model abstains / rejects are reported (abstain rate), never counted as TP.
  *
  * Precision = TP / (TP + FP) from end-to-end confirmed outputs — no regex
- * re-counting. Licensed ranges with zero deterministic candidates count as
+ * re-counting. Scoped ranges with zero deterministic candidates count as
  * covered negatives, but remain explicit `no-candidate` outcomes rather than
  * fabricated model rejects.
  * With zero confirmed predictions precision is undefined (`n/a`) and the gate
@@ -63,7 +63,7 @@ interface SnapshotCase {
     candidate: SemanticCandidate;
     adjudicationWindow: string;
   }>;
-  /** Licensed range scanned while creating this snapshot, even if empty. */
+  /** Scoped range scanned while creating this snapshot, even if empty. */
   negativeControlCoverage?: NegativeControlCoverage;
   prompt: string | null;
   verdict: unknown;
@@ -250,7 +250,7 @@ async function printSummary(args: JudgeOptions): Promise<void> {
     }
     for (const event of negatives) {
       const snapshot = snapshotByCase.get(event.id);
-      // A licensed scanned range with no deterministic candidate is a real
+      // A scanned range in scope with no deterministic candidate is a real
       // end-to-end negative outcome. It is recorded as no-candidate (not as an
       // invented model rejection). Old snapshots without coverage fail closed.
       const negative = resolveNegativeControl(snapshot, detectorId);
@@ -282,14 +282,14 @@ async function printSummary(args: JudgeOptions): Promise<void> {
     operationalFailures += timedOut + errors;
 
     const precDenom = truePositive + falsePositive;
-    // Precision without a licensed negative case cannot establish the false-
+    // Precision without an in-scope negative case cannot establish the false-
     // positive boundary. Report it as undefined instead of manufacturing 1.0.
     const precision = precDenom > 0 && negativeCovered > 0
       ? truePositive / precDenom
       : null;
     const recall = positives.length > 0 ? truePositive / positives.length : 0;
     if (negativeCovered === 0) {
-      failures.push(`${detectorId}: precision undefined (no licensed negative-control coverage)`);
+      failures.push(`${detectorId}: precision undefined (no negative-control coverage in scope)`);
     } else if (precision === null) {
       failures.push(`${detectorId}: precision undefined (zero confirmed predictions)`);
     } else if (precision < 0.8) {

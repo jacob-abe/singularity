@@ -1,0 +1,56 @@
+appId: com.singularity.app
+productName: Singularity
+copyright: Copyright © 2026 Singularity
+electronVersion: 30.5.1
+
+directories:
+  output: ../../dist-electron
+
+files:
+  - dist/**/*
+  - assets/**/*
+  - package.json
+
+extraResources:
+  - from: ../knowledge-mcp/dist/singularity-knowledge-mcp.cjs
+    to: knowledge-mcp/singularity-knowledge-mcp.cjs
+  - from: src/renderer/fonts
+    to: licenses/fonts
+    filter:
+      - "*.OFL.txt"
+
+publish:
+  provider: github
+  owner: jacob-abe
+  repo: singularity
+  releaseType: release
+
+mac:
+  target:
+    - target: dmg
+      arch: arm64
+    - target: zip
+      arch: arm64
+  icon: assets/icon.icns
+  category: public.app-category.developer-tools
+  # Unsigned for now — users right-click → Open to bypass Gatekeeper
+  identity: null
+
+dmg:
+  title: Singularity
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+
+# Rebuild native modules (better-sqlite3) for Electron ABI
+npmRebuild: true
+
+# asar packing — keep native modules unpacked for compatibility
+asar: true
+asarUnpack:
+  - "**/*.node"
+  - "**/better-sqlite3/**"

@@ -1,0 +1,68 @@
+{
+  "name": "@singularity/desktop-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Singularity - AI Agent Supervision for macOS",
+  "author": "Singularity",
+  "main": "dist/main/main/index.js",
+  "scripts": {
+    "build": "tsc -b tsconfig.main.json tsconfig.preload.json && vite build",
+    "dev": "concurrently \"tsc -b tsconfig.main.json tsconfig.preload.json --watch\" \"vite dev\" \"electron .\"",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@singularity/codex": "workspace:*",
+    "@singularity/core": "workspace:*",
+    "@singularity/db": "workspace:*",
+    "@singularity/extractor": "workspace:*",
+    "@singularity/adapters": "workspace:*",
+    "@singularity/llm": "workspace:*",
+    "@singularity/knowledge": "workspace:*",
+    "@singularity/knowledge-mcp": "workspace:*",
+    "@singularity/rag": "workspace:*",
+    "@singularity/rules": "workspace:*",
+    "@singularity/safety": "workspace:*",
+    "@singularity/supervisor": "workspace:*",
+    "electron-store": "^8.1.0",
+    "electron-updater": "^6.8.3",
+    "mermaid": "^11.12.3"
+  },
+  "build": {
+    "productName": "Singularity",
+    "appId": "com.singularity.app",
+    "mac": {
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.developer-tools"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "Singularity-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "deleteAppDataOnUninstall": false
+    },
+    "linux": {
+      "icon": "assets/icon.png"
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "concurrently": "^8.0.0",
+    "electron": "^30.0.0",
+    "electron-builder": "^24.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "vite": "^5.0.0"
+  }
+}

@@ -1,0 +1,57 @@
+node_modules
+dist
+*.tsbuildinfo
+release
+.env
+.env.local
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# LLM models (large binary files)
+models/
+*.safetensors
+*.gguf
+*.npz
+*.bin
+
+# Python
+__pycache__
+*.pyc
+.venv
+venv
+
+# Electron
+out/
+dist-electron/
+*.asar
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Test artifacts
+coverage/
+*.png
+!docs/*.png
+!packages/desktop-app/assets/*.png
+!packages/desktop-app/assets/tray/tray-iconTemplate*.png
+!packages/desktop-app/assets/*.icns
+bench-results*.jsonl
+bench-snapshots*.jsonl
+gold-anchors.local.json
+# Local bench transcript manifest — points at private transcripts, never commit.
+bench-manifest.json

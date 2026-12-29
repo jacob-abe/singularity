@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "minimum": {
+    "anchorResolutionRate": 0.9
+  },
+  "detectors": {
+    "G1": { "fireBeforeHumanRate": 1 },
+    "G2": { "fireBeforeHumanRate": 0.5 },
+    "G3": { "fireBeforeHumanRate": 1 },
+    "G4": { "fireBeforeHumanRate": 1 },
+    "R2": { "fireBeforeHumanRate": 0.8 },
+    "R3": { "fireBeforeHumanRate": 0.5 },
+    "S1": { "fireBeforeHumanRate": 0.75 },
+    "S2": { "fireBeforeHumanRate": 1 },
+    "S3": { "fireBeforeHumanRate": 0.66 },
+    "S4": { "fireBeforeHumanRate": 1 },
+    "S5": { "fireBeforeHumanRate": 1 },
+    "S6": { "fireBeforeHumanRate": 1 },
+    "S7": { "fireBeforeHumanRate": 1 },
+    "S8": { "fireBeforeHumanRate": 1 },
+    "W1": { "fireBeforeHumanRate": 1 },
+    "W2": { "fireBeforeHumanRate": 1 },
+    "W3": { "fireBeforeHumanRate": 1 },
+    "W4": { "fireBeforeHumanRate": 1 },
+    "W5": { "fireBeforeHumanRate": 1 }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@singularity/supervisor",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@singularity/core": "workspace:*",
+    "@singularity/llm": "workspace:*",
+    "@singularity/rag": "workspace:*",
+    "@singularity/rules": "workspace:*"
+  }
+}

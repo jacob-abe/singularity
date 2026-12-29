@@ -1,0 +1,23 @@
+{
+  "name": "@singularity/knowledge-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Read-only MCP access to Singularity's local, project-scoped knowledge graph",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "singularity-knowledge": "./dist/singularity-knowledge-mcp.cjs"
+  },
+  "scripts": {
+    "build": "tsc && node build.mjs",
+    "clean": "rm -rf dist",
+    "test": "tsx tests/knowledge-mcp.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@singularity/knowledge": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.3"
+  }
+}

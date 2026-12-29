@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "goldEventsPath": "/absolute/path/to/local/gold-events.json",
+  "defaultTranscriptRoot": "/absolute/path/to/private/claude/projects",
+  "anchorsOverlayPath": "/absolute/path/to/local/gold-anchors.local.json",
+  "resultsDir": "/absolute/path/to/local/bench-results",
+  "transcripts": [
+    {
+      "id": "example-session-id",
+      "transcript": "example-session-id.jsonl",
+      "path": "/absolute/path/to/private/session.jsonl"
+    }
+  ]
+}

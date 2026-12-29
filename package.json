@@ -1,0 +1,27 @@
+{
+  "name": "project-singularity",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI session supervisor for Claude Code",
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:electron": "pnpm -r build && cd node_modules/better-sqlite3 && pnpm dlx node-gyp@11 rebuild --target=30.5.1 --arch=arm64 --dist-url=https://electronjs.org/headers --runtime=electron && cd ../.. && pnpm run patch:electron",
+    "patch:electron": "plutil -replace CFBundleDisplayName -string Singularity node_modules/electron/dist/Electron.app/Contents/Info.plist && plutil -replace CFBundleName -string Singularity node_modules/electron/dist/Electron.app/Contents/Info.plist && cp packages/desktop-app/assets/icon.icns node_modules/electron/dist/Electron.app/Contents/Resources/electron.icns",
+    "bench:replay": "pnpm exec tsx packages/desktop-app/cli/replay-bench.ts",
+    "bench:judge": "pnpm exec tsx packages/desktop-app/cli/judge-bench.ts",
+    "knowledge:rebuild": "pnpm exec tsx packages/desktop-app/cli/knowledge.ts rebuild",
+    "knowledge:status": "pnpm exec tsx packages/desktop-app/cli/knowledge.ts status",
+    "knowledge:install": "pnpm exec tsx packages/desktop-app/cli/knowledge.ts install",
+    "start": "pnpm exec tsx packages/desktop-app/cli/singularity-cli.ts electron start",
+    "stop": "pnpm exec tsx packages/desktop-app/cli/singularity-cli.ts electron stop",
+    "test": "pnpm exec tsx packages/desktop-app/cli/singularity-cli.ts test",
+    "dev": "pnpm --filter @singularity/desktop-app dev",
+    "dist:mac": "pnpm run build:electron && cd packages/desktop-app && pnpm exec electron-builder --mac --config electron-builder.yml --publish never",
+    "clean": "pnpm -r exec rm -rf dist && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.0"
+  }
+}

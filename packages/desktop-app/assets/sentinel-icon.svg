@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111113"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <radialGradient id="iris" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FAFAFA"/>
+      <stop offset="20%" stop-color="#34D399"/>
+      <stop offset="60%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#065F46"/>
+    </radialGradient>
+    <radialGradient id="irisGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="512" cy="512" r="480" fill="url(#bg)"/>
+  <circle cx="512" cy="512" r="480" fill="none" stroke="#27272A" stroke-width="6"/>
+
+  <!-- Ring 1: outer -->
+  <circle cx="512" cy="512" r="380" fill="none" stroke="#A7F3D0" stroke-width="2" stroke-dasharray="16 24" opacity="0.3"/>
+
+  <!-- Ring 2: middle -->
+  <circle cx="512" cy="512" r="300" fill="none" stroke="#34D399" stroke-width="3" stroke-dasharray="24 16" opacity="0.45"/>
+
+  <!-- Ring 3: inner -->
+  <circle cx="512" cy="512" r="220" fill="none" stroke="#10B981" stroke-width="4" stroke-dasharray="32 12" opacity="0.65"/>
+
+  <!-- Eye socket (void) -->
+  <circle cx="512" cy="512" r="140" fill="#09090B"/>
+
+  <!-- Iris glow -->
+  <circle cx="512" cy="512" r="170" fill="url(#irisGlow)"/>
+
+  <!-- Iris -->
+  <circle cx="512" cy="512" r="100" fill="url(#iris)"/>
+
+  <!-- Pupil -->
+  <circle cx="512" cy="512" r="36" fill="#09090B"/>
+
+  <!-- Highlight catch-light -->
+  <circle cx="480" cy="480" r="18" fill="#FAFAFA" opacity="0.85"/>
+
+  <!-- Outer ring accent -->
+  <circle cx="512" cy="512" r="440" fill="none" stroke="#10B981" stroke-width="1.5" opacity="0.2"/>
+</svg>

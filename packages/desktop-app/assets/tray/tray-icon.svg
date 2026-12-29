@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- Sentinel eye silhouette for macOS template tray icon -->
+  <!-- Template images: black shapes on transparent. macOS inverts for dark mode. -->
+
+  <!-- Outer ring -->
+  <circle cx="8" cy="8" r="7" fill="none" stroke="black" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/>
+
+  <!-- Inner ring -->
+  <circle cx="8" cy="8" r="5" fill="none" stroke="black" stroke-width="1"/>
+
+  <!-- Eye socket -->
+  <circle cx="8" cy="8" r="3.5" fill="black"/>
+
+  <!-- Iris (punched out) -->
+  <circle cx="8" cy="8" r="2.2" fill="white"/>
+
+  <!-- Pupil -->
+  <circle cx="8" cy="8" r="1" fill="black"/>
+
+  <!-- Highlight -->
+  <circle cx="7.3" cy="7.3" r="0.5" fill="white"/>
+</svg>
